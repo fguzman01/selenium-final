@@ -53,11 +53,17 @@ public class LoginPage {
         WaitUtilsPro.waitForClickable(loginButton);
         driver.findElement(loginButton).click();
         // Esperar que cargue la página posterior al login
-        WebDriverWait localWait = new WebDriverWait(driver, Duration.ofSeconds(5));
-        localWait.until(ExpectedConditions.urlContains("inventory"));
+        //WebDriverWait localWait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        //localWait.until(ExpectedConditions.urlContains("inventory"));
         Thread.sleep(5000);
 
         System.out.println("[LoginPage] Login exitoso, página de inventario cargada");
+    }
+
+    public void waitForInventoryPage() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.urlContains("inventory"));
+        System.out.println("[LoginPage] Página de inventario detectada");
     }
 
     public String getErrorMessage() {

@@ -26,6 +26,7 @@ public class LoginFlow {
         loginPage.enterUsername("standard_user");
         loginPage.enterPassword("secret_sauce");
         loginPage.clickLogin();
+        loginPage.waitForInventoryPage();
     }
 
     /**
@@ -45,6 +46,7 @@ public class LoginFlow {
      */
 
     public String getErrorMessage() {
+
         return loginPage.getErrorMessage();
     }
 
