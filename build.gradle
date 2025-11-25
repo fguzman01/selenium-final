@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+sourceSets {
+    test {
+        java.srcDirs = ['src/test/java']
+        resources.srcDirs = ['src/test/resources']
+    }
+}
+
+dependencies {
+    // Selenium
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.22.0'
+
+    // WebDriverManager
+    testImplementation 'io.github.bonigarcia:webdrivermanager:5.8.0'
+
+    // Cucumber + TestNG
+    testImplementation 'io.cucumber:cucumber-java:7.15.0'
+    testImplementation 'io.cucumber:cucumber-testng:7.15.0'
+
+    // TestNG
+    testImplementation 'org.testng:testng:7.10.2'
+
+    // Logging simple
+    testImplementation 'org.slf4j:slf4j-simple:2.0.7'
+}
+
+test {
+    useTestNG()  // necesario para que TestNG tome el runner
+
+    // Esto es LO ÚNICO que necesitas para que TestNG ejecute TU runner
+    useTestNG {
+        suites 'src/test/resources/testng.xml'
+    }
+
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+
+
